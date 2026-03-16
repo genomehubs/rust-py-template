@@ -1,0 +1,48 @@
+[package]
+name = "{{project-name}}"
+version = "0.1.0"
+edition = "2021"
+authors = ["{{author-name}} <{{author-email}}>"]
+description = "{{project-description}}"
+license = "MIT"
+readme = "README.md"
+
+# `cdylib`  — shared library loaded by Python (maturin builds this into a wheel).
+# `rlib`    — Rust lib used by the binary and by `cargo test` (no libpython needed).
+# The `extension-module` feature is NOT in `default` so that `cargo test` can
+# link without libpython. Maturin passes `--features extension-module` when
+# building the wheel.
+[lib]
+name = "{{crate_name}}"
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "{{project-name}}"
+path = "src/main.rs"
+
+[dependencies]
+clap   = { version = "4", features = ["derive"] }
+pyo3   = { version = "0.22", features = ["abi3-py39"] }
+serde  = { version = "1",  features = ["derive"] }
+
+[dev-dependencies]
+proptest = "1"
+
+[features]
+default          = []
+extension-module = ["pyo3/extension-module"]
+
+# ---------------------------------------------------------------------------
+# Metadata used by the CLI generator tool.
+# Do not edit manually — updated automatically on generation/refresh.
+# ---------------------------------------------------------------------------
+[package.metadata.cli-gen]
+generator-version = ""
+config-hash       = ""
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+cognitive_complexity = "warn"
+too_many_arguments   = "warn"

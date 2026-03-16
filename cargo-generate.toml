@@ -1,0 +1,20 @@
+[template]
+cargo_generate_version = ">=0.19.0"
+# Files/directories to skip when generating a new project.
+# Does not affect what is committed to the template repo itself.
+ignore = [
+    "target/**",
+    "dist/**",
+    ".venv/**",
+    "*.egg-info/**",
+    # The template repo's own licence — generated projects get LICENSE.liquid → LICENSE instead.
+    "LICENSE",
+    # The example log is template-specific; generated projects start with a clean log dir.
+    "agent-logs/EXAMPLE_*",
+]
+
+[placeholders]
+project-description = { type = "string", prompt = "One-line description of the project" }
+author-name         = { type = "string", prompt = "Author full name" }
+author-email        = { type = "string", prompt = "Author email" }
+python-min-version  = { type = "string", prompt = "Minimum Python version", default = "3.9" }

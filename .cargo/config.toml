@@ -1,0 +1,10 @@
+# macOS — dynamic lookup linker flags required when building cdylib outside maturin.
+#
+# Without these, `cargo build` (not via maturin) fails with "undefined symbols"
+# for the PyO3 Python API symbols when crate-type includes cdylib.
+# Maturin handles this automatically; these flags cover manual/IDE builds on macOS.
+[target.x86_64-apple-darwin]
+rustflags = ["-C", "link-arg=-undefined", "-C", "link-arg=dynamic_lookup"]
+
+[target.aarch64-apple-darwin]
+rustflags = ["-C", "link-arg=-undefined", "-C", "link-arg=dynamic_lookup"]
