@@ -1,5 +1,8 @@
 [template]
 cargo_generate_version = ">=0.19.0"
+# Files to copy verbatim without variable substitution.
+# GitHub Actions uses ${{ }} syntax which conflicts with cargo-generate.
+exclude = [".github/workflows/ci.yml"]
 # Files/directories to skip when generating a new project.
 # Does not affect what is committed to the template repo itself.
 ignore = [

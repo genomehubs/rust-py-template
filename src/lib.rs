@@ -11,22 +11,25 @@
 //! 4. Add a typed signature to `python/{{crate_name}}/{{crate_name}}.pyi`.
 //! 5. Re-export from `python/{{crate_name}}/__init__.py`.
 
-use pyo3::prelude::*;
-
 pub mod cli_meta;
 pub mod core;
 
-// Generated code (if any) lives in this module. Hand-written code never goes here.
-pub mod generated {}
+// Generated code lives in src/generated/. Hand-written code never goes there.
+pub mod generated;
+
+#[cfg(feature = "extension-module")]
+use pyo3::prelude::*;
 
 /// Returns the GC content of a DNA/RNA sequence as a fraction in `[0.0, 1.0]`.
 /// Exposed to Python as `{{crate_name}}.gc_content(sequence)`.
+#[cfg(feature = "extension-module")]
 #[pyfunction]
 fn gc_content(sequence: &str) -> f64 {
     core::gc_content(sequence)
 }
 
 /// Python module definition for `{{crate_name}}`.
+#[cfg(feature = "extension-module")]
 #[pymodule]
 fn {{crate_name}}(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(gc_content, m)?)?;
